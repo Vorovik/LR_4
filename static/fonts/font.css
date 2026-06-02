@@ -1,0 +1,13 @@
+@font-face {
+  font-family: 'Stem-Thin';
+  font-style: normal;
+  font-weight: 100;
+  src: url(/static/fonts/Stem-Thin.ttf) format(truetype);
+}
+
+@font-face {
+  font-family: 'Inter-Regular';
+  font-style: normal;
+  font-weight: 100 900;
+  src: url(/static/fonts/Inter_1.ttf) format(truetype);
+}

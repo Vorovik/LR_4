@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Избранное{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#1e1e1e; position:relative; min-height:1080px;">
+
+        <!-- ФРЕЙМ 1: Пустое избранное (как фрейм 3) -->
+    <div id="frame-1" style="display:{{ 'block' if not favorites and not edit_mode else 'none' }}; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:900px; height:800px; background:#000;">
+        <img src="/static/image/5a8aeb2df8981c64eb7b4664e30b4fbf8cd82e4e.png" style="position:absolute; left:316px; top:25px; width:50px; height:50px;">
+        <p style="position:absolute; left:366px; top:25px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Избранное</p>
+
+        <div onclick="showAddForm()" style="position:absolute; left:61px; top:730px; cursor:pointer;">
+            <img src="/static/image/ed4cb8bb7c02994abb76caa3b03c9ffa94543ff8.png" style="width:50px; height:50px; display:inline-block; vertical-align:middle;">
+            <p style="display:inline-block; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-left:10px; vertical-align:middle;">Добавить</p>
+        </div>
+
+        <div onclick="window.location.href='/profile'" style="position:absolute; right:40px; top:730px; cursor:pointer;">
+            <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="width:50px; height:50px; display:inline-block; vertical-align:middle;">
+            <p style="display:inline-block; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-left:10px; vertical-align:middle;">Отмена</p>
+        </div>
+    </div>
+
+        <!-- ФРЕЙМ 2: Избранное с фильмами -->
+    <div id="frame-2" style="display:{{ 'block' if favorites and not edit_mode else 'none' }}; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:900px; height:800px; background:#000;">
+        <img src="/static/image/5a8aeb2df8981c64eb7b4664e30b4fbf8cd82e4e.png" style="position:absolute; left:316px; top:20px; width:50px; height:50px;">
+        <p style="position:absolute; left:366px; top:20px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Избранное</p>
+
+        <!-- Список избранного с прокруткой -->
+        <div style="position:absolute; left:30px; top:80px; width:840px; height:630px; overflow-y:auto;">
+            {% if favorites %}
+                {% for fav in favorites %}
+                <div style="position:relative; width:100%; min-height:240px; margin-bottom:15px; background:#1a1a1a; border-radius:15px; padding:20px;">
+                    <!-- Постер -->
+                    <img src="/static/image/{% if 'Блич' in fav.movie %}1d543e94f0880be19a483c8d47aee606922e0821{% elif 'Токийский гуль' in fav.movie %}c2775018d784d10cb53a2bef266b8000e3e0b3ef{% elif 'Башня бога' in fav.movie %}8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad{% elif 'Слово пацана' in fav.movie %}b1956a1bd4fec58a88a04968164629cc779515a8{% elif 'Озорная Такаги' in fav.movie %}639e170644fccbc617d7d0284ac6cbb665f8acc0{% elif 'Соседка' in fav.movie %}bf30cc2f76623bef5d911c0d1327d60a1c6cfa54{% elif 'Байкеры' in fav.movie %}88e435a7c847ed1dc11ab395d15651ade631b099{% elif 'Эллен' in fav.movie %}da493e4893f7485057f91b19e8219ac6e8c9b92d{% elif 'Электра' in fav.movie %}300d3133b0b9db5648d174950a3138916bdfbd7c{% elif 'Схватка' in fav.movie %}569f66e668bf42640a128b90b22a0eee07b742bb{% elif 'Однажды в америке' in fav.movie %}8bf5e1c85bf4fb56a9b0d3100625736557d9bec6{% elif 'Семь смертных грехов' in fav.movie %}070c24f39c69a473eea1c7694abad0b36c12cd8d{% elif 'Нет игры-нет жизни' in fav.movie %}aa815c7789f8b1127b567dfcc4652d43789e51b8{% elif 'ДанДан' in fav.movie %}eb84fb68e51305efce074324fcc1aa828a066b22{% elif 'Клинок, рассекающий демонов' in fav.movie %}e2bd2ac5f375765a8b004e1c1331e1b9d7da788d{% elif 'Мастера меча онлайн' in fav.movie %}29c029d199300d08df699e57376d8af6db0e8167{% else %}88e435a7c847ed1dc11ab395d15651ade631b099{% endif %}.png" style="width:250px; height:150px; object-fit:cover; border-radius:10px; position:absolute; left:20px; top:20px;">
+
+                    <!-- Название под постером -->
+                    <!-- Название под постером -->
+<p style="position:absolute; left:20px; top:180px; font-size:35px; font-family:'Stem-Thin'; font-weight:bold; color:#fff; width:350px; white-space:nowrap;">{{ fav.movie }}</p>
+
+                    <!-- Комментарий: текст справа -->
+                    <p style="position:absolute; left:300px; top:20px; font-size:35px; font-family:'Stem-Thin'; font-weight:bold; color:#aaa;">Комментарий: {{ fav.comment }}</p>
+
+                    <!-- Кнопка Написать отзыв в белом прямоугольнике -->
+<a href="/reviews?movie={{ fav.movie | urlencode }}" style="position:absolute; left:300px; top:85px; font-size:30px; font-family:'Stem-Thin'; font-weight:bold; color:#000; background:#fff; border-radius:15px; padding:12px 25px; text-decoration:none;">Написать отзыв</a>
+
+                    <!-- Кнопка Удалить (крестик) -->
+                    <div onclick="if(confirm('Удалить из избранного?')) window.location.href='/favorites/{{ fav.id }}/delete'" style="position:absolute; right:20px; top:20px; width:45px; height:45px; border-radius:50%; background:#333; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                        <span style="font-size:30px; color:#f00; font-family:Arial; line-height:1;">×</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Кнопки внизу -->
+        <img src="/static/image/ed4cb8bb7c02994abb76caa3b03c9ffa94543ff8.png" style="position:absolute; left:61px; top:730px; width:50px; height:50px; cursor:pointer;" onclick="showAddForm()">
+        <p onclick="showAddForm()" style="position:absolute; left:133px; top:735px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Добавить</p>
+
+        <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="position:absolute; left:626px; top:730px; width:50px; height:50px; cursor:pointer;" onclick="window.location.href='/profile'">
+        <p onclick="window.location.href='/profile'" style="position:absolute; left:690px; top:735px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Отмена</p>
+    </div>
+
+    <!-- ФРЕЙМ 3: Форма добавления -->
+    <div id="frame-3" style="display:{{ 'block' if edit_mode else 'none' }}; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:900px; height:500px; background:#000;">
+        <img src="/static/image/5a8aeb2df8981c64eb7b4664e30b4fbf8cd82e4e.png" style="position:absolute; left:317px; top:30px; width:50px; height:50px;">
+        <p style="position:absolute; left:367px; top:30px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Избранное</p>
+
+        <form method="POST" action="/favorites/add">
+            <p style="position:absolute; left:82px; top:150px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Выберите фильм:</p>
+            <select name="movie" style="position:absolute; left:530px; top:140px; width:288px; height:50px; background:#fff; font-size:30px; font-family:'Stem-Thin'; padding:5px;">
+                <option>Токийский гуль</option>
+                <option>Блич</option>
+                <option>Башня бога</option>
+                <option>Слово пацана</option>
+                <option>Озорная Такаги</option>
+                <option>Соседка</option>
+                <option>Байкеры</option>
+                <option>Эллен</option>
+                <option>Электра</option>
+                <option>Схватка</option>
+                <option>Однажды в америке</option>
+                <option>Ничего себе поездочка</option>
+                <option>Семь смертных грехов</option>
+                <option>Нет игры-нет жизни</option>
+                <option>ДанДан</option>
+                <option>Клинок, рассекающий демонов</option>
+                <option>Мастера меча онлайн</option>
+            </select>
+
+            <p style="position:absolute; left:82px; top:250px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Напишите комментарий:</p>
+            <input name="comment" style="position:absolute; left:530px; top:240px; width:288px; height:50px; background:#fff; font-size:30px; font-family:'Stem-Thin'; padding:5px;">
+
+            <img src="/static/image/ed4cb8bb7c02994abb76caa3b03c9ffa94543ff8.png" style="position:absolute; left:82px; top:400px; width:50px; height:50px; cursor:pointer;" onclick="this.closest('form').submit()">
+            <button type="submit" style="position:absolute; left:154px; top:405px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; background:none; border:none; cursor:pointer;">Добавить</button>
+
+            <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="position:absolute; left:627px; top:400px; width:50px; height:50px; cursor:pointer;" onclick="showFavorites()">
+            <p onclick="showFavorites()" style="position:absolute; left:691px; top:405px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Отмена</p>
+        </form>
+    </div>
+
+</div>
+
+<script>
+// Авто-выбор фильма
+var preselected = "{{ preselected_movie }}";
+if (preselected) {
+    var select = document.querySelector('select[name="movie"]');
+    if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === preselected) {
+                select.options[i].selected = true;
+                break;
+            }
+        }
+    }
+    showAddForm();
+}
+
+function showAddForm() {
+    document.getElementById('frame-1').style.display = 'none';
+    document.getElementById('frame-2').style.display = 'none';
+    document.getElementById('frame-3').style.display = 'block';
+}
+
+function showFavorites() {
+    {% if favorites %}
+    document.getElementById('frame-1').style.display = 'none';
+    document.getElementById('frame-2').style.display = 'block';
+    document.getElementById('frame-3').style.display = 'none';
+    {% else %}
+    document.getElementById('frame-1').style.display = 'block';
+    document.getElementById('frame-2').style.display = 'none';
+    document.getElementById('frame-3').style.display = 'none';
+    {% endif %}
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — CINEMA+{% endblock %}
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div id="15_1" class="Pixso-frame-15_1">
+        <div id="15_2" class="Pixso-rectangle-15_2"></div>
+        <p id="15_11" class="Pixso-paragraph-15_11">Регистрация<br><br></p>
+        <p id="15_3" class="Pixso-paragraph-15_3" style="cursor: pointer;"><a href="/login" style="color:#fff; text-decoration:none;">Вход</a></p>
+        <p id="15_4" class="Pixso-paragraph-15_4">Почта<br><br></p>
+        <p id="15_5" class="Pixso-paragraph-15_5">Пароль<br><br><br></p>
+        <p id="15_13" class="Pixso-paragraph-15_13">Пароль<br><br><br><br></p>
+        <div id="15_6" class="Pixso-rectangle-15_6"></div>
+        <div id="15_18" class="Pixso-rectangle-15_18"></div>
+        <div id="15_12" class="Pixso-rectangle-15_12"></div>
+        <input name="email" type="email" placeholder="Pochta@mail.ru" value="{{ form.email.data or '' }}"
+            style="position:absolute; left:760px; top:390px; width:555px; height:65px; border:none; background:transparent; font-size:45px; font-family:'Stem-Thin'; color:#000; padding:0 15px; box-sizing:border-box; z-index:10;">
+        <input name="password" type="password" placeholder="Введите пароль"
+            style="position:absolute; left:760px; top:490px; width:555px; height:65px; border:none; background:transparent; font-size:45px; font-family:'Stem-Thin'; color:#000; padding:0 15px; box-sizing:border-box; z-index:10;">
+        <input name="confirm_password" type="password" placeholder="Повторите пароль"
+            style="position:absolute; left:760px; top:590px; width:555px; height:65px; border:none; background:transparent; font-size:45px; font-family:'Stem-Thin'; color:#000; padding:0 15px; box-sizing:border-box; z-index:10;">
+        <button type="submit"
+            style="position:absolute; left:1050px; top:700px; background:none; border:none; cursor:pointer; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">
+            Создать
+        </button>
+        <a href="/" style="position:absolute; left:600px; top:700px; text-decoration:none; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Профиль — CINEMA+{% endblock %}
+{% block content %}
+
+<div id="15_40" class="Pixso-frame-15_40" style="display:block; position:relative; width:1920px; margin:0 auto;">
+
+    <div id="15_41" class="Pixso-rectangle-15_41"></div>
+
+    <!-- Настройки -->
+    <div id="126_73" class="Pixso-rectangle-126_73" style="cursor:pointer;"></div>
+    <p id="126_74" class="Pixso-paragraph-126_74" style="cursor:pointer;">Настройки</p>
+
+    <!-- Избранное -->
+    <div id="126_76" class="Pixso-rectangle-126_76" style="cursor:pointer;"></div>
+    <p id="126_77" class="Pixso-paragraph-126_77" style="cursor:pointer;">Избранное</p>
+
+    <!-- Подписки -->
+    <div id="126_78" class="Pixso-rectangle-126_78" style="cursor:pointer;"></div>
+    <p id="126_79" class="Pixso-paragraph-126_79" style="cursor:pointer;">Подписки</p>
+
+    <!-- Мои устройства -->
+    <div id="133_1" class="Pixso-rectangle-133_1" style="cursor:pointer;"></div>
+    <p id="126_81" class="Pixso-paragraph-126_81" style="cursor:pointer;">Мои устройства</p>
+
+    <!-- Кошелек -->
+    <div id="182_10" class="Pixso-rectangle-182_10" style="cursor:pointer;"></div>
+    <p id="182_11" class="Pixso-paragraph-182_11" style="cursor:pointer;">Кошелек</p>
+
+    <!-- Выйти -->
+    <div id="126_82" class="Pixso-rectangle-126_82" style="cursor:pointer;"></div>
+    <p id="126_83" class="Pixso-paragraph-126_83" style="cursor:pointer;">Выйти из профиля</p>
+
+    <!-- Отмена -->
+    <div id="135_105" class="Pixso-rectangle-135_105" style="cursor:pointer;"></div>
+    <p id="135_108" class="Pixso-paragraph-135_108" style="cursor:pointer;">Отмена</p>
+
+</div>
+
+<script>
+// Оборачиваем все элементы в ссылки
+document.getElementById('126_73').onclick = function() { window.location.href = '/profile/settings'; };
+document.getElementById('126_74').onclick = function() { window.location.href = '/profile/settings'; };
+document.getElementById('126_76').onclick = function() { window.location.href = '/favorites'; };
+document.getElementById('126_77').onclick = function() { window.location.href = '/favorites'; };
+document.getElementById('126_78').onclick = function() { window.location.href = '/subscribe'; };
+document.getElementById('126_79').onclick = function() { window.location.href = '/subscribe'; };
+document.getElementById('133_1').onclick = function() { window.location.href = '/devices'; };
+document.getElementById('126_81').onclick = function() { window.location.href = '/devices'; };
+document.getElementById('182_10').onclick = function() { window.location.href = '/wallet'; };
+document.getElementById('182_11').onclick = function() { window.location.href = '/wallet'; };
+document.getElementById('126_82').onclick = function() { window.location.href = '/logout'; };
+document.getElementById('126_83').onclick = function() { window.location.href = '/logout'; };
+document.getElementById('135_105').onclick = function() { window.location.href = '/'; };
+document.getElementById('135_108').onclick = function() { window.location.href = '/'; };
+</script>
+
+{% endblock %}

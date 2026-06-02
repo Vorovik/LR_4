@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Сериалы{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#000; position:relative; min-height:1080px;">
+
+    <!-- МЕНЮ -->
+    <div style="position:relative; width:100%; height:146px; background:#000;">
+        <a href="/" style="position:absolute; left:75px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Главная</a>
+        <a href="/movies" style="position:absolute; left:375px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Фильмы</a>
+        <a href="/series" style="position:absolute; left:675px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Сериалы</a>
+        <a href="/reviews" style="position:absolute; left:975px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Отзывы</a>
+        <a href="/search" style="position:absolute; left:1230px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none; display:flex; align-items:center;">
+            <img src="/static/image/search18.png" style="width:65px; height:65px; margin-right:10px;">Поиск
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="/profile" style="position:absolute; left:1600px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Профиль</a>
+        {% else %}
+        <a href="/login" style="position:absolute; left:1700px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Вход</a>
+        {% endif %}
+    </div>
+
+    <div style="position:relative; background:#000; min-height:934px;">
+
+        <p style="position:absolute; left:75px; top:4px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Сериалы</p>
+        <p style="position:absolute; left:75px; top:93px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Сериалы нашего онлайн-кинотеатра — это пестрый калейдоскоп увлекательных историй всевозможных жанров и на любой вкус.</p>
+
+        <!-- Кнопки сортировки -->
+        <div id="sort-btn-2" onclick="showFrame(2)" style="position:absolute; left:65px; top:202px; width:391px; height:90px; border-radius:18px; background:#1e1e1e; cursor:pointer;"></div>
+        <img src="/static/image/e3b26a543d19755bd9bbcfbc4119e6aa2b382a22.png" style="position:absolute; left:406px; top:221px; width:45px; height:45px; pointer-events:none;">
+        <p style="position:absolute; left:75px; top:221px; font-size:37px; font-family:'Stem-Thin'; color:#fff; cursor:pointer; pointer-events:none;">По популярности</p>
+
+        <div id="sort-btn-3" onclick="showFrame(3)" style="position:absolute; left:508px; top:202px; width:202px; height:90px; border-radius:22px; background:#1e1e1e; cursor:pointer;"></div>
+        <img src="/static/image/c78709d466a5862e7abfaae2cb8fb370583a62ac.png" style="position:absolute; left:653px; top:218px; width:45px; height:45px; pointer-events:none;">
+        <p style="position:absolute; left:526px; top:222px; font-size:40px; font-family:'Stem-Thin'; color:#fff; cursor:pointer; pointer-events:none;">Жанр</p>
+
+        <div id="sort-btn-4" onclick="showFrame(4)" style="position:absolute; left:762px; top:202px; width:209px; height:90px; border-radius:23px; background:#1e1e1e; cursor:pointer;"></div>
+        <img src="/static/image/c78709d466a5862e7abfaae2cb8fb370583a62ac.png" style="position:absolute; left:926px; top:221px; width:45px; height:45px; pointer-events:none;">
+        <p style="position:absolute; left:780px; top:219px; font-size:40px; font-family:'Stem-Thin'; color:#fff; cursor:pointer; pointer-events:none;">Страна</p>
+
+        <div id="sort-btn-5" onclick="showFrame(5)" style="position:absolute; left:1023px; top:202px; width:144px; height:90px; border-radius:22px; background:#1e1e1e; cursor:pointer;"></div>
+        <img src="/static/image/c78709d466a5862e7abfaae2cb8fb370583a62ac.png" style="position:absolute; left:1122px; top:218px; width:45px; height:45px; pointer-events:none;">
+        <p style="position:absolute; left:1041px; top:222px; font-size:40px; font-family:'Stem-Thin'; color:#fff; cursor:pointer; pointer-events:none;">Год</p>
+
+        <!-- ФРЕЙМ 1: Без сортировки -->
+        <div id="frame-1" class="series-frame" style="display:block;">
+            <img src="/static/image/8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png" style="position:absolute; left:85px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/070c24f39c69a473eea1c7694abad0b36c12cd8d.png" style="position:absolute; left:520px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:975px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/aa815c7789f8b1127b567dfcc4652d43789e51b8.png" style="position:absolute; left:1430px; top:329px; width:350px; height:200px; object-fit:cover;">
+
+            <img src="/static/image/eb84fb68e51305efce074324fcc1aa828a066b22.png" style="position:absolute; left:85px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png" style="position:absolute; left:520px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:975px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/29c029d199300d08df699e57376d8af6db0e8167.png" style="position:absolute; left:1430px; top:614px; width:350px; height:200px; object-fit:cover;">
+
+            <p style="position:absolute; left:85px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Башня бога</p>
+            <p style="position:absolute; left:520px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Семь смертных грехов</p>
+            <p style="position:absolute; left:975px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Токийский гуль</p>
+            <p style="position:absolute; left:1430px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Нет игры-нет жизни</p>
+            <p style="position:absolute; left:85px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">ДанДан</p>
+            <p style="position:absolute; left:520px; top:824px; font-size:28px; line-height:32px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Клинок,<br>рассекающий демонов</p>
+            <p style="position:absolute; left:975px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Блич</p>
+            <p style="position:absolute; left:1430px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Мастера меча онлайн</p>
+        </div>
+
+        <!-- ФРЕЙМ 2: По популярности -->
+        <div id="frame-2" class="series-frame" style="display:none;">
+            <img src="/static/image/eb84fb68e51305efce074324fcc1aa828a066b22.png" style="position:absolute; left:85px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/070c24f39c69a473eea1c7694abad0b36c12cd8d.png" style="position:absolute; left:520px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/29c029d199300d08df699e57376d8af6db0e8167.png" style="position:absolute; left:975px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:1430px; top:329px; width:350px; height:200px; object-fit:cover;">
+
+            <img src="/static/image/e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png" style="position:absolute; left:85px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png" style="position:absolute; left:520px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/aa815c7789f8b1127b567dfcc4652d43789e51b8.png" style="position:absolute; left:975px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:1430px; top:614px; width:350px; height:200px; object-fit:cover;">
+
+            <p style="position:absolute; left:85px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">ДанДан</p>
+            <p style="position:absolute; left:520px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Семь смертных грехов</p>
+            <p style="position:absolute; left:975px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Мастера меча онлайн</p>
+            <p style="position:absolute; left:1430px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Блич</p>
+            <p style="position:absolute; left:85px; top:824px; font-size:28px; line-height:32px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Клинок,<br>рассекающий демонов</p>
+            <p style="position:absolute; left:520px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Башня бога</p>
+            <p style="position:absolute; left:975px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Нет игры-нет жизни</p>
+            <p style="position:absolute; left:1430px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Токийский гуль</p>
+        </div>
+
+        <!-- ФРЕЙМ 3: Жанр -->
+        <div id="frame-3" class="series-frame" style="display:none;">
+            <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:65px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:520px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png" style="position:absolute; left:975px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/aa815c7789f8b1127b567dfcc4652d43789e51b8.png" style="position:absolute; left:1430px; top:329px; width:350px; height:200px; object-fit:cover;">
+
+            <img src="/static/image/e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png" style="position:absolute; left:65px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/eb84fb68e51305efce074324fcc1aa828a066b22.png" style="position:absolute; left:520px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/070c24f39c69a473eea1c7694abad0b36c12cd8d.png" style="position:absolute; left:975px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/29c029d199300d08df699e57376d8af6db0e8167.png" style="position:absolute; left:1430px; top:614px; width:350px; height:200px; object-fit:cover;">
+
+            <p style="position:absolute; left:65px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Токийский гуль</p>
+            <p style="position:absolute; left:520px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Блич</p>
+            <p style="position:absolute; left:975px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Башня бога</p>
+            <p style="position:absolute; left:1430px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Нет игры-нет жизни</p>
+            <p style="position:absolute; left:65px; top:824px; font-size:28px; line-height:32px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Клинок,<br>рассекающий демонов</p>
+            <p style="position:absolute; left:520px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">ДанДан</p>
+            <p style="position:absolute; left:975px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Семь смертных грехов</p>
+            <p style="position:absolute; left:1430px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Мастера меча онлайн</p>
+        </div>
+
+        <!-- ФРЕЙМ 4: Страна -->
+        <div id="frame-4" class="series-frame" style="display:none;">
+            <img src="/static/image/eb84fb68e51305efce074324fcc1aa828a066b22.png" style="position:absolute; left:85px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/070c24f39c69a473eea1c7694abad0b36c12cd8d.png" style="position:absolute; left:520px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:975px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/29c029d199300d08df699e57376d8af6db0e8167.png" style="position:absolute; left:1430px; top:329px; width:350px; height:200px; object-fit:cover;">
+
+            <img src="/static/image/8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png" style="position:absolute; left:85px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:520px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png" style="position:absolute; left:975px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/aa815c7789f8b1127b567dfcc4652d43789e51b8.png" style="position:absolute; left:1430px; top:614px; width:350px; height:200px; object-fit:cover;">
+
+            <p style="position:absolute; left:85px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">ДанДан</p>
+            <p style="position:absolute; left:520px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Семь смертных грехов</p>
+            <p style="position:absolute; left:975px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Токийский гуль</p>
+            <p style="position:absolute; left:1430px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Мастера меча онлайн</p>
+            <p style="position:absolute; left:85px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Башня бога</p>
+            <p style="position:absolute; left:520px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Блич</p>
+            <p style="position:absolute; left:975px; top:824px; font-size:28px; line-height:32px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Клинок,<br>рассекающий демонов</p>
+            <p style="position:absolute; left:1430px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Нет игры-нет жизни</p>
+        </div>
+
+        <!-- ФРЕЙМ 5: Год -->
+        <div id="frame-5" class="series-frame" style="display:none;">
+            <img src="/static/image/8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png" style="position:absolute; left:65px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/aa815c7789f8b1127b567dfcc4652d43789e51b8.png" style="position:absolute; left:520px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/eb84fb68e51305efce074324fcc1aa828a066b22.png" style="position:absolute; left:975px; top:329px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/070c24f39c69a473eea1c7694abad0b36c12cd8d.png" style="position:absolute; left:1430px; top:329px; width:350px; height:200px; object-fit:cover;">
+
+            <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:65px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/29c029d199300d08df699e57376d8af6db0e8167.png" style="position:absolute; left:520px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:975px; top:614px; width:350px; height:200px; object-fit:cover;">
+            <img src="/static/image/e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png" style="position:absolute; left:1430px; top:614px; width:350px; height:200px; object-fit:cover;">
+
+            <p style="position:absolute; left:65px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Башня бога</p>
+            <p style="position:absolute; left:520px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Нет игры-нет жизни</p>
+            <p style="position:absolute; left:975px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">ДанДан</p>
+            <p style="position:absolute; left:1430px; top:539px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Семь смертных грехов</p>
+            <p style="position:absolute; left:65px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Токийский гуль</p>
+            <p style="position:absolute; left:520px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Мастер меча онлайн</p>
+            <p style="position:absolute; left:975px; top:824px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Блич</p>
+            <p style="position:absolute; left:1430px; top:824px; font-size:28px; line-height:32px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Клинок,<br>рассекающий демонов</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+var sortBtns = [
+    document.getElementById('sort-btn-2'),
+    document.getElementById('sort-btn-3'),
+    document.getElementById('sort-btn-4'),
+    document.getElementById('sort-btn-5')
+];
+
+function showFrame(idx) {
+    for (var i = 1; i <= 5; i++) {
+        document.getElementById('frame-' + i).style.display = 'none';
+    }
+    document.getElementById('frame-' + idx).style.display = 'block';
+
+    sortBtns.forEach(function(btn, i) {
+        btn.style.background = '#1e1e1e';
+        if (i + 2 === idx) {
+            btn.style.border = '1px solid #fff';
+        } else {
+            btn.style.border = 'none';
+        }
+    });
+}
+</script>
+
+{% endblock %}

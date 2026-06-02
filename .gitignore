@@ -1,0 +1,5 @@
+cinema.db
+__pycache__/
+.venv/
+.idea/
+*.pyc

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Поиск{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#000; position:relative; min-height:1080px;">
+
+    <!-- ЗАБЛЮРЕННЫЙ ФОН -->
+    <div style="position:absolute; left:0; top:0; width:100%; height:100%; filter:blur(8px);">
+        <div style="position:absolute; left:0; top:0; width:100%; height:100%; background:url(/static/image/{{ bg }}) center/cover no-repeat;"></div>
+
+        <img src="/static/image/{{ data.logo }}" style="position:absolute; left:65px; top:613px; width:503px; height:135px;">
+        <img src="/static/image/a1167646bc3bfb7feff930d6647f3a301d93bd61.png" style="position:absolute; left:50px; top:775px; width:47px; height:44px;">
+        <img src="/static/image/99f30574816285c4cf08211bd66c717ded65aa4a.png" style="position:absolute; left:193px; top:773px; width:50px; height:44px;">
+        <img src="/static/image/e62597b1576a74f4550b5938f122bd6bd7c8df88.png" style="position:absolute; left:328px; top:773px; width:50px; height:44px;">
+        <p style="position:absolute; left:109px; top:775px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ data.rating1 }}</p>
+        <p style="position:absolute; left:255px; top:777px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ data.rating2 }}</p>
+        <p style="position:absolute; left:391px; top:777px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ data.rating3 }}</p>
+        <p style="position:absolute; left:50px; top:844px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ data.desc }}</p>
+
+        <div style="position:absolute; left:47px; top:940px; width:293px; height:72px; background:#DAA520; border-radius:52px; display:flex; align-items:center; justify-content:center;">
+            <p style="font-size:40px; font-family:'Stem-Thin'; color:#fff;">Трейлер</p>
+        </div>
+    </div>
+
+    <!-- КОНТЕНТ -->
+    <div style="position:relative; z-index:1;">
+
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+        <div style="width:100%; min-height:450px; background:#000; position:relative;">
+            <img src="/static/image/search15.png" style="position:absolute; left:73px; top:55px; width:65px; height:65px;">
+
+            <input type="text" id="search-input" placeholder="Название фильма, сериала или имя актера, режиссера"
+                   style="position:absolute; left:170px; top:55px; width:1088px; height:40px; background:transparent; border:none; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff; outline:none; z-index:2;"
+                   autocomplete="off" oninput="showSuggestions()" onkeydown="handleKey(event)">
+
+            <!-- Выпадающий список -->
+            <div id="suggestions" style="position:absolute; left:170px; top:100px; width:1088px; max-height:350px; overflow-y:auto; background:#1a1a1a; border-radius:0 0 15px 15px; display:none; z-index:10;"></div>
+
+            <div style="position:absolute; left:170px; top:100px; width:1129px; height:5px; background:#c4c4c4;"></div>
+
+            <img src="/static/image/Group_34_523.png" style="position:absolute; left:1327px; top:55px; width:35px; height:35px; cursor:pointer;" onclick="window.location.href='/'">
+
+            <a href="/profile" style="position:absolute; right:75px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Профиль</a>
+
+            <p style="position:absolute; left:32px; top:140px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Часто ищут</p>
+
+                       <!-- Карточки "Часто ищут" -->
+           <div style="position:absolute; left:25px; top:180px; width:1870px; display:flex; justify-content:space-between;">
+                <div class="movie-card" data-title="Слово пацана" style="width:330px;">
+                    <img src="/static/image/b1956a1bd4fec58a88a04968164629cc779515a8.png" style="width:330px; height:190px; object-fit:cover; border-radius:10px;">
+                    <p style="font-size:30px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-top:5px;">Слово пацана. Кровь на асфальте</p>
+                </div>
+
+                <div class="movie-card" data-title="Константин" style="width:330px;">
+                    <img src="/static/image/2bad60bafd5acb03bbe3323730fb12bb7bcfa606.png" style="width:330px; height:190px; object-fit:cover; border-radius:10px;">
+                    <p style="font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-top:5px;">Константин</p>
+                </div>
+
+                <div class="movie-card" data-title="Леон" style="width:330px;">
+                    <img src="/static/image/11bb5ec97d5dea13514005a4b4f4e27b451b7bdf.png" style="width:330px; height:190px; object-fit:cover; border-radius:10px;">
+                    <p style="font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-top:5px;">Леон</p>
+                </div>
+
+                <div class="movie-card" data-title="Чебурашка 2" style="width:330px;">
+                    <img src="/static/image/ba5311d7049145fc80d5b413a385befb1bd1e443.png" style="width:330px; height:190px; object-fit:cover; border-radius:10px;">
+                    <p style="font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; margin-top:5px;">Чебурашка 2</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+var allMovies = [
+    {title: 'Токийский гуль', img: 'c2775018d784d10cb53a2bef266b8000e3e0b3ef.png', slug: 'токийский-гуль'},
+    {title: 'Блич', img: '1d543e94f0880be19a483c8d47aee606922e0821.png', slug: 'блич'},
+    {title: 'Башня бога', img: '8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad.png', slug: 'башня-бога'},
+    {title: 'Озорная Такаги', img: '639e170644fccbc617d7d0284ac6cbb665f8acc0.png', slug: 'озорная-такаги'},
+    {title: 'Соседка', img: 'bf30cc2f76623bef5d911c0d1327d60a1c6cfa54.png', slug: 'соседка'},
+    {title: 'Байкеры', img: '88e435a7c847ed1dc11ab395d15651ade631b099.png', slug: 'байкеры'},
+    {title: 'Эллен', img: 'da493e4893f7485057f91b19e8219ac6e8c9b92d.png', slug: 'эллен'},
+    {title: 'Электра', img: '300d3133b0b9db5648d174950a3138916bdfbd7c.png', slug: 'электра'},
+    {title: 'Схватка', img: '569f66e668bf42640a128b90b22a0eee07b742bb.png', slug: 'схватка'},
+    {title: 'Однажды в Америке', img: '8bf5e1c85bf4fb56a9b0d3100625736557d9bec6.png', slug: 'однажды-в-америке'},
+    {title: 'Ничего себе поездочка', img: 'b0a50baf971cd306ea2755fc86c9996f52aab07d.png', slug: 'ничего-себе-поездочка'},
+    {title: 'Семь смертных грехов', img: '070c24f39c69a473eea1c7694abad0b36c12cd8d.png', slug: 'семь-смертных-грехов'},
+    {title: 'Нет игры - нет жизни', img: 'aa815c7789f8b1127b567dfcc4652d43789e51b8.png', slug: 'нет-игры-нет-жизни'},
+    {title: 'ДанДан', img: 'eb84fb68e51305efce074324fcc1aa828a066b22.png', slug: 'дандан'},
+    {title: 'Клинок, рассекающий демонов', img: 'e2bd2ac5f375765a8b004e1c1331e1b9d7da788d.png', slug: 'клинок-рассекающий-демонов'},
+    {title: 'Мастера меча онлайн', img: '29c029d199300d08df699e57376d8af6db0e8167.png', slug: 'мастера-меча-онлайн'}
+];
+
+function showSuggestions() {
+    var query = document.getElementById('search-input').value.toLowerCase().trim();
+    var sug = document.getElementById('suggestions');
+
+    if (query === '') {
+        sug.style.display = 'none';
+        return;
+    }
+
+    var matches = allMovies.filter(function(m) {
+        return m.title.toLowerCase().includes(query);
+    });
+
+    if (matches.length === 0) {
+        sug.style.display = 'block';
+        sug.innerHTML = '<p style="padding:15px 20px; font-size:30px; font-family:Stem-Thin; color:#aaa;">Ничего не найдено</p>';
+        return;
+    }
+
+    sug.style.display = 'block';
+    sug.innerHTML = '';
+
+    matches.forEach(function(m, i) {
+        var div = document.createElement('div');
+        div.id = 'sug-' + i;
+        div.style.cssText = 'display:flex; align-items:center; gap:15px; padding:12px 20px; cursor:pointer;';
+        div.onmouseenter = function() { this.style.background = '#2a2a2a'; };
+        div.onmouseleave = function() { this.style.background = 'transparent'; };
+        div.onclick = function() { window.location.href = '/movie/' + m.slug; };
+
+        div.innerHTML = '<img src="/static/image/' + m.img + '" style="width:50px; height:50px; object-fit:contain; background:#111; border-radius:5px;">' +
+                       '<p style="font-size:28px; font-family:Stem-Thin; font-weight:100; color:#fff;">' + m.title + '</p>';
+
+        sug.appendChild(div);
+    });
+}
+
+var selectedIndex = -1;
+
+function handleKey(e) {
+    var sug = document.getElementById('suggestions');
+    var items = sug.querySelectorAll('div[id^="sug-"]');
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+        highlightItem(items);
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = Math.max(selectedIndex - 1, 0);
+        highlightItem(items);
+    } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (selectedIndex >= 0 && items[selectedIndex]) {
+            items[selectedIndex].click();
+        }
+    }
+}
+
+function highlightItem(items) {
+    items.forEach(function(item, i) {
+        item.style.background = i === selectedIndex ? '#2a2a2a' : 'transparent';
+    });
+}
+
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('#search-input') && !e.target.closest('#suggestions')) {
+        document.getElementById('suggestions').style.display = 'none';
+        selectedIndex = -1;
+    }
+});
+</script>
+
+{% endblock %}

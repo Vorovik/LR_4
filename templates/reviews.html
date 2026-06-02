@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Отзывы{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#000; position:relative; min-height:1080px;">
+
+    <!-- МЕНЮ -->
+    <div style="position:relative; width:100%; height:146px; background:#000;">
+        <a href="/" style="position:absolute; left:75px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Главная</a>
+        <a href="/movies" style="position:absolute; left:375px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Фильмы</a>
+        <a href="/series" style="position:absolute; left:675px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Сериалы</a>
+        <a href="/reviews" style="position:absolute; left:975px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Отзывы</a>
+        <a href="/search" style="position:absolute; left:1230px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none; display:flex; align-items:center;">
+            <img src="/static/image/search18.png" style="width:65px; height:65px; margin-right:10px;">Поиск
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="/profile" style="position:absolute; left:1600px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Профиль</a>
+        {% else %}
+        <a href="/login" style="position:absolute; left:1700px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Вход</a>
+        {% endif %}
+    </div>
+
+    <div style="position:relative; background:#000; min-height:934px;">
+
+        <!-- ФРЕЙМ 1: Список отзывов -->
+        <div id="frame-1" style="display:{{ 'none' if edit_mode else 'block' }};">
+            <p style="position:absolute; left:75px; top:4px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text;">Популярные отзывы</p>
+
+            <!-- СКРОЛЛ -->
+            <div style="position:absolute; left:75px; top:60px; width:1800px; height:730px; overflow-y:auto;">
+
+                <!-- Ряд 1 -->
+                <div style="display:flex; margin-bottom:20px; gap:50px;">
+                    <!-- Токийский гуль -->
+                    <div style="position:relative; width:850px; min-height:260px;">
+                        <img src="/static/image/c2775018d784d10cb53a2bef266b8000e3e0b3ef.png" style="position:absolute; left:0; top:0; width:350px; height:200px; object-fit:cover;">
+                        <p style="position:absolute; left:0; top:210px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Токийский гуль</p>
+                        <img src="/static/image/1bb0e7a17497f6fec48bdb96eb8ad87e960b8f8d.png" style="position:absolute; left:400px; top:0; width:50px; height:50px;">
+                        <p style="position:absolute; left:465px; top:0; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">1000 - 7?</p>
+                        <div style="position:absolute; left:400px; top:60px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; width:440px;">
+                            <p style="line-height:38px; margin:0;">Ощихитео.....</p>
+                            <p style="line-height:38px; margin:0;">&nbsp;</p>
+                            <p style="line-height:38px; margin:0;">Достоинства: я дед инсайд</p>
+                            <p style="line-height:38px; margin:0;">Недостатки: 4 сезон</p>
+                            <p style="line-height:38px; margin:0;">Общая оценка: 9.5/10</p>
+                        </div>
+                    </div>
+                    <!-- Слово пацана -->
+                    <div style="position:relative; width:850px; min-height:260px;">
+                        <img src="/static/image/b1956a1bd4fec58a88a04968164629cc779515a8.png" style="position:absolute; left:0; top:0; width:350px; height:200px; object-fit:cover;">
+                        <p style="position:absolute; left:0; top:210px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Слово пацана</p>
+                        <img src="/static/image/1bb0e7a17497f6fec48bdb96eb8ad87e960b8f8d.png" style="position:absolute; left:400px; top:0; width:50px; height:50px;">
+                        <p style="position:absolute; left:465px; top:0; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Бобер</p>
+                        <div style="position:absolute; left:400px; top:60px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; width:440px;">
+                            <p style="line-height:38px; margin:0;">Я адидас с универсама!</p>
+                            <p style="line-height:38px; margin:0;">А я найк с рынка</p>
+                            <p style="line-height:38px; margin:0;">&nbsp;</p>
+                            <p style="line-height:38px; margin:0;">Достоинства: бобра</p>
+                            <p style="line-height:38px; margin:0;">Недостатки: Нет</p>
+                            <p style="line-height:38px; margin:0;">Общая оценка: 9.3/10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ряд 2: Блич -->
+                <div style="display:flex; margin-top:60px; gap:50px;">
+                    <div style="position:relative; width:850px; min-height:260px;">
+                        <img src="/static/image/1d543e94f0880be19a483c8d47aee606922e0821.png" style="position:absolute; left:0; top:0; width:350px; height:200px; object-fit:cover;">
+                        <p style="position:absolute; left:0; top:210px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Блич</p>
+                        <img src="/static/image/1bb0e7a17497f6fec48bdb96eb8ad87e960b8f8d.png" style="position:absolute; left:400px; top:0; width:50px; height:50px;">
+                        <p style="position:absolute; left:465px; top:0; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Joe Biden</p>
+                        <div style="position:absolute; left:400px; top:60px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; width:440px;">
+                            <p style="line-height:38px; margin:0;">What?</p>
+                            <p style="line-height:38px; margin:0;">&nbsp;</p>
+                            <p style="line-height:38px; margin:0;">Достоинства: What?</p>
+                            <p style="line-height:38px; margin:0;">Недостатки: What?</p>
+                            <p style="line-height:38px; margin:0;">Общая оценка: 4.4/10</p>
+                        </div>
+                    </div>
+                    <div style="width:850px;"></div>
+                </div>
+
+                <!-- МОИ ОТЗЫВЫ -->
+                                <!-- МОИ ОТЗЫВЫ -->
+                {% if reviews %}
+                    <p style="font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff; -webkit-text-stroke: 1px white; -webkit-background-clip: text; margin:10px 0;">Мои отзывы</p>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:50px;">
+                        {% for review in reviews %}
+                        <div style="position:relative; width:850px; min-height:420px; background:#1a1a1a; border-radius:15px; padding:25px;">
+                            <img src="/static/image/{% if 'Токийский гуль' in review.movie %}c2775018d784d10cb53a2bef266b8000e3e0b3ef{% elif 'Блич' in review.movie %}1d543e94f0880be19a483c8d47aee606922e0821{% elif 'Башня бога' in review.movie %}8ba5c1b0d3f36c3d538c4c6b5fa39cee18721aad{% elif 'Слово пацана' in review.movie %}b1956a1bd4fec58a88a04968164629cc779515a8{% elif 'Озорная Такаги' in review.movie %}639e170644fccbc617d7d0284ac6cbb665f8acc0{% elif 'Соседка' in review.movie %}bf30cc2f76623bef5d911c0d1327d60a1c6cfa54{% elif 'Байкеры' in review.movie %}88e435a7c847ed1dc11ab395d15651ade631b099{% elif 'Эллен' in review.movie %}da493e4893f7485057f91b19e8219ac6e8c9b92d{% elif 'Электра' in review.movie %}300d3133b0b9db5648d174950a3138916bdfbd7c{% elif 'Схватка' in review.movie %}569f66e668bf42640a128b90b22a0eee07b742bb{% elif 'Однажды в америке' in review.movie %}8bf5e1c85bf4fb56a9b0d3100625736557d9bec6{% elif 'Семь смертных грехов' in review.movie %}070c24f39c69a473eea1c7694abad0b36c12cd8d{% elif 'Нет игры-нет жизни' in review.movie %}aa815c7789f8b1127b567dfcc4652d43789e51b8{% elif 'ДанДан' in review.movie %}eb84fb68e51305efce074324fcc1aa828a066b22{% elif 'Клинок, рассекающий демонов' in review.movie %}e2bd2ac5f375765a8b004e1c1331e1b9d7da788d{% elif 'Мастера меча онлайн' in review.movie %}29c029d199300d08df699e57376d8af6db0e8167{% else %}88e435a7c847ed1dc11ab395d15651ade631b099{% endif %}.png" style="position:absolute; left:25px; top:25px; width:350px; height:200px; object-fit:cover; border-radius:10px;">
+                            <p style="position:absolute; left:25px; top:240px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; width:350px; word-wrap:break-word; line-height:40px;">{{ review.movie }}</p>
+                            <img src="/static/image/1bb0e7a17497f6fec48bdb96eb8ad87e960b8f8d.png" style="position:absolute; left:420px; top:25px; width:50px; height:50px;">
+                            <p style="position:absolute; left:485px; top:25px; font-size:40px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ review.user_name }}</p>
+                            <div style="position:absolute; left:420px; top:85px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; width:405px; max-height:250px;">
+                                <p style="line-height:42px; margin:0;">{{ review.text }}</p>
+                                <p style="line-height:42px; margin:0;">&nbsp;</p>
+                                <p style="line-height:42px; margin:0;">Достоинства: {{ review.pros }}</p>
+                                <p style="line-height:42px; margin:0;">Недостатки: {{ review.cons }}</p>
+                                <p style="line-height:42px; margin:0;">Общая оценка: {{ review.rating }}/10</p>
+                            </div>
+
+                            <div style="position:absolute; right:25px; bottom:25px; display:flex; gap:15px;">
+                                <a href="/reviews/{{ review.id }}/edit" style="width:50px; height:50px; border-radius:50%; background:#DAA520; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                                    <span style="font-size:28px; color:#000;">✎</span>
+                                </a>
+                                <a href="/reviews/{{ review.id }}/delete" onclick="return confirm('Удалить отзыв?')" style="width:50px; height:50px; border-radius:50%; background:#333; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                                    <span style="font-size:32px; color:#f00;">×</span>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Кнопка написать отзыв -->
+            <img src="/static/image/58feba0706fa7a58a74263b1a611e06debb1e309.png" style="position:absolute; left:75px; top:813px; width:50px; height:50px; cursor:pointer;" onclick="showWriteForm()">
+            <p onclick="showWriteForm()" style="position:absolute; left:135px; top:813px; font-size:50px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Написать отзыв</p>
+        </div>
+
+        <!-- ФРЕЙМ 2: Форма -->
+        <div id="frame-2" style="display:{{ 'block' if edit_mode else 'none' }};">
+            <form method="POST" action="{{ '/reviews/' + review.id|string + '/edit' if edit_mode else '/reviews/add' }}">
+                <p style="position:absolute; left:75px; top:59px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">{{ 'Редактировать отзыв' if edit_mode else 'Выберите произведение' }}</p>
+
+                <select name="movie" style="position:absolute; left:841px; top:59px; width:1027px; height:65px; background:#fff; font-size:40px; font-family:'Stem-Thin'; padding:10px;">
+                    <option {% if edit_mode and review.movie == 'Токийский гуль' %}selected{% elif selected_movie == 'Токийский гуль' %}selected{% endif %}>Токийский гуль</option>
+                    <option {% if edit_mode and review.movie == 'Блич' %}selected{% elif selected_movie == 'Блич' %}selected{% endif %}>Блич</option>
+                    <option {% if edit_mode and review.movie == 'Башня бога' %}selected{% elif selected_movie == 'Башня бога' %}selected{% endif %}>Башня бога</option>
+                    <option {% if edit_mode and review.movie == 'Слово пацана' %}selected{% elif selected_movie == 'Слово пацана' %}selected{% endif %}>Слово пацана</option>
+                    <option {% if edit_mode and review.movie == 'Озорная Такаги' %}selected{% elif selected_movie == 'Озорная Такаги' %}selected{% endif %}>Озорная Такаги</option>
+                    <option {% if edit_mode and review.movie == 'Соседка' %}selected{% elif selected_movie == 'Соседка' %}selected{% endif %}>Соседка</option>
+                    <option {% if edit_mode and review.movie == 'Байкеры' %}selected{% elif selected_movie == 'Байкеры' %}selected{% endif %}>Байкеры</option>
+                    <option {% if edit_mode and review.movie == 'Эллен' %}selected{% elif selected_movie == 'Эллен' %}selected{% endif %}>Эллен</option>
+                    <option {% if edit_mode and review.movie == 'Электра' %}selected{% elif selected_movie == 'Электра' %}selected{% endif %}>Электра</option>
+                    <option {% if edit_mode and review.movie == 'Схватка' %}selected{% elif selected_movie == 'Схватка' %}selected{% endif %}>Схватка</option>
+                    <option {% if edit_mode and review.movie == 'Однажды в америке' %}selected{% elif selected_movie == 'Однажды в америке' %}selected{% endif %}>Однажды в америке</option>
+                    <option {% if edit_mode and review.movie == 'Ничего себе поездочка' %}selected{% elif selected_movie == 'Ничего себе поездочка' %}selected{% endif %}>Ничего себе поездочка</option>
+                    <option {% if edit_mode and review.movie == 'Семь смертных грехов' %}selected{% elif selected_movie == 'Семь смертных грехов' %}selected{% endif %}>Семь смертных грехов</option>
+                    <option {% if edit_mode and review.movie == 'Нет игры-нет жизни' %}selected{% elif selected_movie == 'Нет игры-нет жизни' %}selected{% endif %}>Нет игры-нет жизни</option>
+                    <option {% if edit_mode and review.movie == 'ДанДан' %}selected{% elif selected_movie == 'ДанДан' %}selected{% endif %}>ДанДан</option>
+                    <option {% if edit_mode and review.movie == 'Клинок, рассекающий демонов' %}selected{% elif selected_movie == 'Клинок, рассекающий демонов' %}selected{% endif %}>Клинок, рассекающий демонов</option>
+                    <option {% if edit_mode and review.movie == 'Мастера меча онлайн' %}selected{% elif selected_movie == 'Мастера меча онлайн' %}selected{% endif %}>Мастера меча онлайн</option>
+                </select>
+
+                <p style="position:absolute; left:75px; top:177px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Текст отзыва:</p>
+                <textarea name="text" maxlength="500" style="position:absolute; left:841px; top:181px; width:1027px; height:189px; background:#fff; font-size:35px; font-family:'Stem-Thin'; padding:10px;">{{ review.text if edit_mode else '' }}</textarea>
+
+                <p style="position:absolute; left:75px; top:433px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Достоинства:</p>
+                <input name="pros" maxlength="200" value="{{ review.pros if edit_mode else '' }}" style="position:absolute; left:841px; top:435px; width:1027px; height:65px; background:#fff; font-size:35px; font-family:'Stem-Thin'; padding:10px;">
+
+                <p style="position:absolute; left:75px; top:551px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Недостатки:</p>
+                <input name="cons" maxlength="200" value="{{ review.cons if edit_mode else '' }}" style="position:absolute; left:841px; top:553px; width:1027px; height:65px; background:#fff; font-size:35px; font-family:'Stem-Thin'; padding:10px;">
+
+                <p style="position:absolute; left:75px; top:673px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Общая оценка:</p>
+                <input name="rating" type="number" min="0" max="10" step="0.1" value="{{ review.rating if edit_mode else '' }}" style="position:absolute; left:841px; top:673px; width:85px; height:65px; background:#fff; font-size:35px; font-family:'Stem-Thin'; text-align:center;">
+                <p style="position:absolute; left:931px; top:673px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">/10</p>
+
+                <img src="/static/image/58feba0706fa7a58a74263b1a611e06debb1e309.png" style="position:absolute; left:75px; top:813px; width:50px; height:50px; cursor:pointer;" onclick="this.closest('form').submit()">
+                <button type="submit" style="position:absolute; left:135px; top:813px; font-size:50px; font-family:'Stem-Thin'; font-weight:100; color:#fff; background:none; border:none; cursor:pointer;">{{ 'Сохранить' if edit_mode else 'Отправить отзыв' }}</button>
+
+                <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="position:absolute; left:1550px; top:813px; width:50px; height:50px; cursor:pointer;" onclick="window.location.href='/reviews'">
+                <p onclick="window.location.href='/reviews'" style="position:absolute; left:1610px; top:813px; font-size:50px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Отмена</p>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showWriteForm() {
+    document.getElementById('frame-1').style.display = 'none';
+    document.getElementById('frame-2').style.display = 'block';
+}
+
+var selectedMovie = "{{ selected_movie }}";
+if (selectedMovie) {
+    document.getElementById('frame-1').style.display = 'none';
+    document.getElementById('frame-2').style.display = 'block';
+}
+</script>
+
+{% endblock %}

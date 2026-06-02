@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Вход — CINEMA+{% endblock %}
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<form method="POST">
+    <div id="5_5" class="Pixso-frame-5_5">
+        <div id="5_7" class="Pixso-rectangle-5_7"></div>
+        <p id="12_22" class="Pixso-paragraph-12_22">Вход</p>
+        <p id="12_24" class="Pixso-paragraph-12_24">Почта<br><br></p>
+        <p id="12_25" class="Pixso-paragraph-12_25">Пароль<br><br><br></p>
+        <input name="email" type="email" placeholder="Pochta@mail.ru"
+            style="position:absolute; left:760px; top:400px; width:555px; height:65px; border:none; background:#fff; font-size:45px; font-family:'Stem-Thin'; color:#000; padding:0 15px; box-sizing:border-box; z-index:10;">
+        <input name="password" type="password" placeholder="Введите пароль"
+            style="position:absolute; left:760px; top:520px; width:555px; height:65px; border:none; background:#fff; font-size:45px; font-family:'Stem-Thin'; color:#000; padding:0 15px; box-sizing:border-box; z-index:10;">
+        <button type="submit"
+            style="position:absolute; left:1100px; top:700px; background:none; border:none; cursor:pointer; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">
+            Войти
+        </button>
+        <a href="/" style="position:absolute; left:600px; top:700px; text-decoration:none; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Отмена</a>
+        <a href="/register" style="position:absolute; left:950px; top:280px; text-decoration:none; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Регистрация</a>
+    </div>
+</form>
+{% endblock %}

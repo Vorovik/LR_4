@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Главная{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#000; position:relative; min-height:1080px;">
+
+    <!-- МЕНЮ -->
+    <div style="position:relative; width:100%; height:146px; background:#000;">
+        <a href="/" style="position:absolute; left:75px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Главная</a>
+        <a href="/movies" style="position:absolute; left:375px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Фильмы</a>
+        <a href="/series" style="position:absolute; left:675px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Сериалы</a>
+        <a href="/reviews" style="position:absolute; left:975px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Отзывы</a>
+        <a onclick="openSearch()" style="position:absolute; left:1230px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none; display:flex; align-items:center; cursor:pointer;">
+            <img src="/static/image/search18.png" style="width:65px; height:65px; margin-right:10px;">Поиск
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="/profile" style="position:absolute; left:1600px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Профиль</a>
+        {% else %}
+        <a href="/login" style="position:absolute; left:1700px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:rgba(255,253,253,1); text-decoration:none;">Вход</a>
+        {% endif %}
+    </div>
+    <!-- ФРЕЙМ 1 -->
+    <div id="frame-0" class="main-frame" style="display:block; position:relative; background:#000;">
+        <img src="/static/image/10c7d1fcf281c78530237f233d0fb132ad739ff1.png" style="position:absolute; left:0; top:0; width:1920px; object-fit:cover;">
+        <img src="/static/image/a1167646bc3bfb7feff930d6647f3a301d93bd61.png" style="position:absolute; left:50px; top:632px; width:47px; height:44px;">
+        <img src="/static/image/99f30574816285c4cf08211bd66c717ded65aa4a.png" style="position:absolute; left:193px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/e62597b1576a74f4550b5938f122bd6bd7c8df88.png" style="position:absolute; left:328px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/b115240f2fb0e6b58b5f946e4dd4a994f4de31b3.png" style="position:absolute; left:65px; top:470px; width:503px; height:135px;">
+        <p style="position:absolute; left:109px; top:632px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.4</p>
+        <p style="position:absolute; left:255px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.5</p>
+        <p style="position:absolute; left:391px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.3</p>
+        <p style="position:absolute; left:50px; top:701px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">18+ •Hell's Paradise •С 2023 •Аниме, Анимация</p>
+        <div onclick="openTrailer('/static/video/hells_paradise.mp4')" style="position:absolute; left:47px; top:797px; width:293px; height:72px; background:#DAA520; border-radius:52px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10;">
+            <p style="font-size:40px; font-family:'Stem-Thin'; color:#fff; pointer-events:none;">Трейлер</p>
+        </div>
+    </div>
+
+    <!-- ФРЕЙМ 2 -->
+    <div id="frame-1" class="main-frame" style="display:none; position:relative; background:#000;">
+        <img src="/static/image/8c65eb3a0e2c30c053b1865c04d7c67778d7d75e.png" style="position:absolute; left:0; top:0; width:1920px; object-fit:cover;">
+        <img src="/static/image/a1167646bc3bfb7feff930d6647f3a301d93bd61.png" style="position:absolute; left:50px; top:632px; width:47px; height:44px;">
+        <img src="/static/image/99f30574816285c4cf08211bd66c717ded65aa4a.png" style="position:absolute; left:193px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/e62597b1576a74f4550b5938f122bd6bd7c8df88.png" style="position:absolute; left:328px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/121469e694af8194ad1f9239ecb691c15e940a6d.png" style="position:absolute; left:50px; top:479px; width:761px; height:135px;">
+        <p style="position:absolute; left:109px; top:632px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.8</p>
+        <p style="position:absolute; left:255px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.3</p>
+        <p style="position:absolute; left:391px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.0</p>
+        <p style="position:absolute; left:50px; top:701px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">18+ •Oshi No Ko •С 2023 •Аниме, Анимация</p>
+        <div onclick="openTrailer('/static/video/oshi_no_ko.mp4')" style="position:absolute; left:47px; top:797px; width:293px; height:72px; background:#DAA520; border-radius:52px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10;">
+            <p style="font-size:40px; font-family:'Stem-Thin'; color:#fff; pointer-events:none;">Трейлер</p>
+        </div>
+    </div>
+
+    <!-- ФРЕЙМ 3 -->
+    <div id="frame-2" class="main-frame" style="display:none; position:relative; background:#000;">
+        <img src="/static/image/ffabc34d7387f89a6698a476ea22cbb7a1436174.png" style="position:absolute; left:0; top:0; width:1920px; object-fit:cover;">
+        <img src="/static/image/a1167646bc3bfb7feff930d6647f3a301d93bd61.png" style="position:absolute; left:50px; top:632px; width:47px; height:44px;">
+        <img src="/static/image/99f30574816285c4cf08211bd66c717ded65aa4a.png" style="position:absolute; left:193px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/e62597b1576a74f4550b5938f122bd6bd7c8df88.png" style="position:absolute; left:328px; top:630px; width:50px; height:44px;">
+        <img src="/static/image/e27fdd7f8560da5f1a752ddd2ef3adfb7e0979ed.png" style="position:absolute; left:73px; top:515px; width:640px; height:97px;">
+        <p style="position:absolute; left:109px; top:632px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.1</p>
+        <p style="position:absolute; left:255px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.2</p>
+        <p style="position:absolute; left:391px; top:634px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">9.5</p>
+        <p style="position:absolute; left:50px; top:701px; font-size:40px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">18+ Sentenced to Be a Hero •С 2023 •Аниме, Анимация</p>
+        <div onclick="openTrailer('/static/video/sentenced_hero.mp4')" style="position:absolute; left:47px; top:797px; width:293px; height:72px; background:#DAA520; border-radius:52px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10;">
+            <p style="font-size:40px; font-family:'Stem-Thin'; color:#fff; pointer-events:none;">Трейлер</p>
+        </div>
+    </div>
+
+    <!-- СТРЕЛКИ -->
+    <div onclick="prevFrame()" style="position:absolute; left:25px; top:515px; width:50px; height:50px; z-index:9999; cursor:pointer; background:url(/static/image/de0f1fe0e41413a9312b2450406f5006ae6e730f.png) center/cover no-repeat;"></div>
+    <div onclick="nextFrame()" style="position:absolute; right:25px; top:515px; width:50px; height:50px; z-index:9999; cursor:pointer; background:url(/static/image/dfe6f7adf4ebab59f468f47d3bc2ba51e049aa1f.png) center/cover no-repeat;"></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ТРЕЙЛЕРА -->
+    <div id="trailer-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:99999;" onclick="closeTrailer(event)">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:80%; max-width:1200px;">
+            <span onclick="closeTrailer(event)" style="position:absolute; right:-50px; top:-50px; font-size:60px; color:#fff; cursor:pointer; z-index:1;">&times;</span>
+            <video id="trailer-video" controls autoplay style="width:100%; max-height:675px; border-radius:10px;"></video>
+        </div>
+    </div>
+
+</div>
+
+<script>
+var frames = document.querySelectorAll('.main-frame');
+var current = 0;
+
+var backgrounds = [
+    '10c7d1fcf281c78530237f233d0fb132ad739ff1.png',
+    '8c65eb3a0e2c30c053b1865c04d7c67778d7d75e.png',
+    'ffabc34d7387f89a6698a476ea22cbb7a1436174.png'
+];
+
+function openSearch() {
+    var bg = backgrounds[current];
+    window.location.href = '/search?bg=' + bg;
+}
+
+function openTrailer(url) {
+    var video = document.getElementById('trailer-video');
+    video.src = url;
+    video.load();
+    document.getElementById('trailer-modal').style.display = 'block';
+}
+
+function closeTrailer(event) {
+    if (event.target === document.getElementById('trailer-modal') || event.target.tagName === 'SPAN') {
+        var video = document.getElementById('trailer-video');
+        video.pause();
+        video.src = '';
+        document.getElementById('trailer-modal').style.display = 'none';
+    }
+}
+
+function showFrame(idx) {
+    frames.forEach(function(f) { f.style.display = 'none'; });
+    frames[idx].style.display = 'block';
+    current = idx;
+}
+function prevFrame() {
+    current = (current - 1 + frames.length) % frames.length;
+    showFrame(current);
+}
+function nextFrame() {
+    current = (current + 1) % frames.length;
+    showFrame(current);
+}
+</script>
+
+{% endblock %}

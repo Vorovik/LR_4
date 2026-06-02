@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — {{ movie.title }}{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#000; position:relative; min-height:1080px;">
+
+    <!-- МЕНЮ -->
+    <div style="position:relative; width:100%; height:146px; background:#000;">
+        <a href="/" style="position:absolute; left:75px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Главная</a>
+        <a href="/movies" style="position:absolute; left:375px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Фильмы</a>
+        <a href="/series" style="position:absolute; left:675px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Сериалы</a>
+        <a href="/reviews" style="position:absolute; left:975px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Отзывы</a>
+        <a href="/search" style="position:absolute; left:1230px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none; display:flex; align-items:center;">
+            <img src="/static/image/search18.png" style="width:65px; height:65px; margin-right:10px;">Поиск
+        </a>
+        {% if current_user.is_authenticated %}
+        <a href="/profile" style="position:absolute; left:1600px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Профиль</a>
+        {% else %}
+        <a href="/login" style="position:absolute; left:1700px; top:45px; font-size:60px; font-family:'Stem-Thin'; font-weight:100; color:#fff; text-decoration:none;">Вход</a>
+        {% endif %}
+    </div>
+
+    <!-- КОНТЕНТ -->
+    <div style="position:relative; display:flex; gap:60px; padding:60px 100px;">
+        
+        <!-- Постер -->
+        <div style="width:500px; flex-shrink:0;">
+            <img src="/static/image/{{ movie.poster }}" style="width:500px; height:700px; object-fit:contain; background:#111; border-radius:20px;">
+
+            <!-- Мини-статистика под постером -->
+            <div style="display:flex; justify-content:space-around; margin-top:20px; background:#111; border-radius:15px; padding:20px;">
+                <div style="text-align:center;">
+                    <p style="font-size:30px; font-family:'Stem-Thin'; font-weight:bold; color:#DAA520;">{{ movie.rating }}</p>
+                    <p style="font-size:18px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">Рейтинг</p>
+                </div>
+                <div style="text-align:center;">
+                    <p style="font-size:30px; font-family:'Stem-Thin'; font-weight:bold; color:#DAA520;">{{ movie.year }}</p>
+                    <p style="font-size:18px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">Год</p>
+                </div>
+                <div style="text-align:center;">
+                    <p style="font-size:30px; font-family:'Stem-Thin'; font-weight:bold; color:#DAA520;">HD</p>
+                    <p style="font-size:18px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">Качество</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информация -->
+        <div style="flex:1;">
+            <p style="font-size:60px; font-family:'Stem-Thin'; font-weight:bold; color:#DAA520; margin-bottom:10px;">{{ movie.title }}</p>
+            <p style="font-size:30px; font-family:'Stem-Thin'; font-weight:100; color:#aaa; margin-bottom:30px;">{{ movie.genre }}</p>
+
+            <!-- Описание -->
+            <p style="font-size:28px; font-family:'Stem-Thin'; font-weight:100; color:#ccc; line-height:42px; margin-bottom:40px;">{{ movie.desc }}</p>
+
+            <!-- Создатели -->
+            <div style="margin-bottom:30px;">
+                <p style="font-size:25px; font-family:'Stem-Thin'; font-weight:bold; color:#DAA520; margin-bottom:10px;">В ролях / Создатели</p>
+                <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                    <div style="background:#111; border-radius:10px; padding:15px 20px;">
+                        <p style="font-size:22px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">Режиссёр</p>
+                        <p style="font-size:20px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">{{ movie.director if movie.director else 'Не указан' }}</p>
+                    </div>
+                    <div style="background:#111; border-radius:10px; padding:15px 20px;">
+                        <p style="font-size:22px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">Студия</p>
+                        <p style="font-size:20px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">{{ movie.studio if movie.studio else 'Не указана' }}</p>
+                    </div>
+                    <div style="background:#111; border-radius:10px; padding:15px 20px;">
+                        <p style="font-size:22px; font-family:'Stem-Thin'; font-weight:bold; color:#fff;">{{ 'Эпизодов' if 'эпизод' in movie.episodes else 'Формат' }}</p>
+                        <p style="font-size:20px; font-family:'Stem-Thin'; font-weight:100; color:#aaa;">{{ movie.episodes if movie.episodes else 'Фильм' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div style="display:flex; gap:30px; margin-top:40px;">
+                <a href="#" style="width:250px; height:65px; background:#DAA520; border-radius:30px; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    <span style="font-size:30px; font-family:'Stem-Thin'; font-weight:bold; color:#000;">▶ Смотреть</span>
+                </a>
+                <a href="/favorites/add?movie={{ movie.title | urlencode }}" style="width:250px; height:65px; background:#333; border:none; border-radius:30px; cursor:pointer; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    <span style="font-size:30px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">♡ В избранное</span>
+                </a>
+                <a href="/reviews?movie={{ movie.title | urlencode }}" style="width:250px; height:65px; background:#333; border:none; border-radius:30px; cursor:pointer; display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                    <span style="font-size:30px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">✎ Отзыв</span>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+
+{% endblock %}

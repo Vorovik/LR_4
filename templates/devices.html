@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}CINEMA+ — Мои устройства{% endblock %}
+{% block content %}
+
+<div style="width:1920px; margin:0 auto; background:#1e1e1e; position:relative; min-height:1080px;">
+
+    <!-- ФРЕЙМ 1: Список устройств -->
+    <div id="frame-1" style="display:{{ 'none' if edit_mode else 'block' }}; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:900px; height:800px; background:#000;">
+
+        <!-- Иконка и заголовок -->
+        <img src="/static/image/776d4782d8ed1f7bb87e5b9df46551d7c4133543.png" style="position:absolute; left:299px; top:30px; width:50px; height:50px;">
+        <p style="position:absolute; left:369px; top:30px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Мои устройства</p>
+
+        <!-- Список устройств -->
+        <div style="position:absolute; left:126px; top:100px; width:674px;">
+            <!-- Это устройство -->
+            <div style="width:100%; height:66px; background:#fff; border-radius:93px; margin-bottom:15px; display:flex; align-items:center; padding:0 30px;">
+                <p style="font-size:25px; font-family:'Inter', sans-serif; font-weight:400; color:#000;">Сайт arcibald.ru — Это устройство</p>
+            </div>
+
+            {% if devices %}
+                {% for device in devices %}
+                <div style="width:100%; height:66px; background:#fff; border-radius:93px; margin-bottom:15px; display:flex; align-items:center; padding:0 30px; justify-content:space-between;">
+                    <p style="font-size:25px; font-family:'Inter', sans-serif; font-weight:400; color:#000;">{{ device.name }} — {{ device.ip }}</p>
+                    <a href="/devices/{{ device.id }}/delete" onclick="return confirm('Удалить устройство?')" style="text-decoration:none;">
+                        <span style="font-size:35px; color:#f00;">×</span>
+                    </a>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Кнопка Добавить -->
+        <img src="/static/image/ed4cb8bb7c02994abb76caa3b03c9ffa94543ff8.png" style="position:absolute; left:61px; top:700px; width:50px; height:50px; cursor:pointer;" onclick="showAddForm()">
+        <p onclick="showAddForm()" style="position:absolute; left:133px; top:705px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Добавить</p>
+
+        <!-- Кнопка Отмена -->
+        <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="position:absolute; left:626px; top:700px; width:50px; height:50px; cursor:pointer;" onclick="window.location.href='/profile'">
+        <p onclick="window.location.href='/profile'" style="position:absolute; left:690px; top:705px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Отмена</p>
+    </div>
+
+    <!-- ФРЕЙМ 2: Форма добавления -->
+    <div id="frame-2" style="display:{{ 'block' if edit_mode else 'none' }}; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:900px; height:500px; background:#000;">
+
+        <img src="/static/image/776d4782d8ed1f7bb87e5b9df46551d7c4133543.png" style="position:absolute; left:299px; top:30px; width:50px; height:50px;">
+        <p style="position:absolute; left:369px; top:30px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Мои устройства</p>
+
+        <form method="POST" action="/devices/add">
+            <p style="position:absolute; left:82px; top:120px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Выберите устройство:</p>
+            <select name="device_type" style="position:absolute; left:530px; top:110px; width:288px; height:50px; background:#fff; font-size:30px; font-family:'Stem-Thin'; font-weight:bold; padding:5px;">
+                <option>Телевизор</option>
+                <option>Телефон</option>
+                <option>Планшет</option>
+                <option>Компьютер</option>
+                <option>Ноутбук</option>
+            </select>
+
+            <p style="position:absolute; left:82px; top:200px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff;">Введите ip устройства:</p>
+            <input name="ip" placeholder="255.255.255.255" oninput="formatIP(this)" maxlength="15" style="position:absolute; left:530px; top:190px; width:288px; height:50px; background:#fff; font-size:25px; font-family:'Stem-Thin'; font-weight:bold; padding:5px;">
+
+            <img src="/static/image/ed4cb8bb7c02994abb76caa3b03c9ffa94543ff8.png" style="position:absolute; left:82px; top:430px; width:50px; height:50px; cursor:pointer;" onclick="this.closest('form').submit()">
+            <button type="submit" style="position:absolute; left:154px; top:435px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; background:none; border:none; cursor:pointer;">Добавить</button>
+
+            <img src="/static/image/70458d25860f0c32e1a6440d5df0b3674d395ccc.png" style="position:absolute; left:627px; top:430px; width:50px; height:50px; cursor:pointer;" onclick="showDevices()">
+            <p onclick="showDevices()" style="position:absolute; left:691px; top:435px; font-size:35px; font-family:'Stem-Thin'; font-weight:100; color:#fff; cursor:pointer;">Отмена</p>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function formatIP(input) {
+    var value = input.value.replace(/[^0-9.]/g, '');
+    var parts = value.split('.');
+    if (parts.length > 4) parts = parts.slice(0, 4);
+    for (var i = 0; i < parts.length; i++) {
+        if (parts[i].length > 3) parts[i] = parts[i].slice(0, 3);
+        if (parseInt(parts[i]) > 255) parts[i] = '255';
+    }
+    input.value = parts.join('.');
+}
+
+function showAddForm() {
+    document.getElementById('frame-1').style.display = 'none';
+    document.getElementById('frame-2').style.display = 'block';
+}
+
+function showDevices() {
+    document.getElementById('frame-1').style.display = 'block';
+    document.getElementById('frame-2').style.display = 'none';
+}
+</script>
+
+{% endblock %}
